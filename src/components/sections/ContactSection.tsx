@@ -113,10 +113,10 @@ export function ContactSection() {
         </FadeUp>
       </div>
 
-      {/* Full-width panoramic map strip — matches reference aspect ratio */}
-      <FadeUp delay={200} className="mt-16 md:mt-20">
-        <div className="w-screen relative left-1/2 -translate-x-1/2 border-t border-b border-white/10">
-          <div className="w-full h-[220px] sm:h-[260px] md:h-[300px]">
+      {/* Map — panoramic strip matching reference aspect */}
+      <FadeUp delay={200} className="mt-16 md:mt-20 max-w-5xl mx-auto px-4 md:px-8">
+        <div className="w-full border border-black/80 overflow-hidden bg-[#ececec]">
+          <div className="w-full h-[240px] sm:h-[280px] md:h-[300px]">
             <GlobalMap />
           </div>
         </div>
