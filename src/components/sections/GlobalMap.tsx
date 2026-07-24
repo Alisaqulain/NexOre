@@ -7,10 +7,28 @@ import {
   MAP_MARKERS,
   MAP_DEFAULT_CENTER,
   MAP_DEFAULT_ZOOM,
+  MAP_INFO_LABEL,
   type MapMarker,
 } from "@/lib/map-config";
 
 const containerStyle = { width: "100%", height: "100%" };
+
+/** Google Maps default red pin color. */
+const RED_PIN_FILL = "#EA4335";
+const RED_PIN_DOT = "#B31412";
+
+function RedPinSvg({ size = 22 }: { size?: number }) {
+  const height = Math.round(size * (32 / 22));
+  return (
+    <svg width={size} height={height} viewBox="0 0 22 32" fill="none" aria-hidden>
+      <path
+        d="M11 0C4.925 0 0 4.925 0 11c0 8.25 11 21 11 21s11-12.75 11-21C22 4.925 17.075 0 11 0z"
+        fill={RED_PIN_FILL}
+      />
+      <circle cx="11" cy="11" r="4.5" fill={RED_PIN_DOT} />
+    </svg>
+  );
+}
 
 /** Equirectangular projection → % position inside the map frame. */
 function latLngToPercent(lat: number, lng: number) {
@@ -19,27 +37,38 @@ function latLngToPercent(lat: number, lng: number) {
   return { left: `${left}%`, top: `${top}%` };
 }
 
+function CompanyInfoContent({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="relative min-w-[160px] rounded-md bg-white px-4 py-3 text-center shadow-md">
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-gray-300 bg-white text-[11px] leading-none text-gray-600 hover:bg-gray-50"
+      >
+        ×
+      </button>
+      <p className="m-0 text-[14px] font-normal leading-snug text-black">{MAP_INFO_LABEL}</p>
+    </div>
+  );
+}
+
 function InfoPopup({ marker, onClose }: { marker: MapMarker; onClose: () => void }) {
   return (
     <div
-      className="absolute z-30 -translate-x-1/2 -translate-y-full pointer-events-auto"
+      className="pointer-events-auto absolute z-30 -translate-x-1/2 -translate-y-full"
       style={{
         left: latLngToPercent(marker.position.lat, marker.position.lng).left,
         top: latLngToPercent(marker.position.lat, marker.position.lng).top,
         marginTop: -36,
       }}
     >
-      <div className="relative bg-white shadow-md border border-gray-200 px-3 py-2 whitespace-nowrap">
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={onClose}
-          className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white border border-gray-300 text-[10px] leading-none text-gray-600"
-        >
-          ×
-        </button>
-        <p className="text-[14px] font-normal text-black m-0">{marker.companyName}</p>
-        <span className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-200 rotate-45" />
+      <div className="relative">
+        <CompanyInfoContent onClose={onClose} />
+        <span className="absolute left-1/2 -bottom-1.5 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-gray-200 bg-white" />
       </div>
     </div>
   );
@@ -50,41 +79,34 @@ function RedPin({ marker, onClick }: { marker: MapMarker; onClick: () => void })
   return (
     <button
       type="button"
-      title={marker.companyName}
       onClick={(e) => {
         e.stopPropagation();
         onClick();
       }}
-      className="absolute z-20 -translate-x-1/2 -translate-y-full cursor-pointer drop-shadow-md hover:scale-110 transition-transform origin-bottom"
+      className="absolute z-20 -translate-x-1/2 -translate-y-full cursor-pointer drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] transition-transform origin-bottom hover:scale-110"
       style={{ left: pos.left, top: pos.top }}
-      aria-label={`${marker.companyName} — ${marker.locationLabel}`}
+      aria-label={`${MAP_INFO_LABEL} — ${marker.locationLabel}`}
     >
-      <svg width="22" height="32" viewBox="0 0 22 32" fill="none" aria-hidden>
-        <path
-          d="M11 0C4.925 0 0 4.925 0 11c0 8.25 11 21 11 21s11-12.75 11-21C22 4.925 17.075 0 11 0z"
-          fill="#EA4335"
-        />
-        <circle cx="11" cy="11" r="4.5" fill="#B31412" />
-      </svg>
+      <RedPinSvg />
     </button>
   );
 }
 
 /**
  * Works without a Google API key — same layout as the reference:
- * light world, Map/Satellite, zoom, red pins, company name on click.
+ * light world, Map/Satellite, zoom, red pins, shared info popup on marker click.
  */
 function FallbackMap() {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
   const [mapType, setMapType] = useState<"map" | "satellite">("map");
   const [zoom, setZoom] = useState(1);
 
-  const active = MAP_MARKERS.find((m) => m.id === activeId) ?? null;
+  const activeMarker = MAP_MARKERS.find((m) => m.id === activeMarkerId) ?? null;
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden select-none bg-[#ececec]"
-      onClick={() => setActiveId(null)}
+      className="relative h-full w-full select-none overflow-hidden bg-[#ececec]"
+      onClick={() => setActiveMarkerId(null)}
     >
       <div
         className="absolute inset-0 origin-center transition-transform duration-200"
@@ -94,11 +116,10 @@ function FallbackMap() {
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1280px-World_map_-_low_resolution.svg.png"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           style={
             mapType === "map"
               ? {
-                  /* Near-white continents on light grey ocean */
                   filter: "grayscale(1) contrast(0.45) brightness(1.9) saturate(0)",
                 }
               : {
@@ -118,20 +139,22 @@ function FallbackMap() {
         )}
 
         {MAP_MARKERS.map((marker) => (
-          <RedPin key={marker.id} marker={marker} onClick={() => setActiveId(marker.id)} />
+          <RedPin key={marker.id} marker={marker} onClick={() => setActiveMarkerId(marker.id)} />
         ))}
 
-        {active && <InfoPopup marker={active} onClose={() => setActiveId(null)} />}
+        {activeMarker && (
+          <InfoPopup marker={activeMarker} onClose={() => setActiveMarkerId(null)} />
+        )}
       </div>
 
-      <div className="absolute top-2 left-2 z-40 flex bg-white shadow text-[12px] font-medium overflow-hidden border border-gray-300">
+      <div className="absolute left-2 top-2 z-40 flex overflow-hidden border border-gray-300 bg-white text-[12px] font-medium shadow">
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             setMapType("map");
           }}
-          className={`px-3 py-1.5 ${mapType === "map" ? "bg-white text-black font-bold" : "bg-[#f5f5f5] text-gray-600"}`}
+          className={`px-3 py-1.5 ${mapType === "map" ? "bg-white font-bold text-black" : "bg-[#f5f5f5] text-gray-600"}`}
         >
           Map
         </button>
@@ -141,13 +164,13 @@ function FallbackMap() {
             e.stopPropagation();
             setMapType("satellite");
           }}
-          className={`px-3 py-1.5 border-l border-gray-300 ${mapType === "satellite" ? "bg-white text-black font-bold" : "bg-[#f5f5f5] text-gray-600"}`}
+          className={`border-l border-gray-300 px-3 py-1.5 ${mapType === "satellite" ? "bg-white font-bold text-black" : "bg-[#f5f5f5] text-gray-600"}`}
         >
           Satellite
         </button>
       </div>
 
-      <div className="absolute bottom-8 right-2 z-40 flex flex-col bg-white shadow border border-gray-300 overflow-hidden">
+      <div className="absolute bottom-8 right-2 z-40 flex flex-col overflow-hidden border border-gray-300 bg-white shadow">
         <button
           type="button"
           aria-label="Zoom in"
@@ -155,7 +178,7 @@ function FallbackMap() {
             e.stopPropagation();
             setZoom((z) => Math.min(2.4, z + 0.25));
           }}
-          className="w-8 h-8 text-lg leading-none text-gray-700 hover:bg-gray-50 border-b border-gray-300"
+          className="h-8 w-8 border-b border-gray-300 text-lg leading-none text-gray-700 hover:bg-gray-50"
         >
           +
         </button>
@@ -166,7 +189,7 @@ function FallbackMap() {
             e.stopPropagation();
             setZoom((z) => Math.max(1, z - 0.25));
           }}
-          className="w-8 h-8 text-lg leading-none text-gray-700 hover:bg-gray-50"
+          className="h-8 w-8 text-lg leading-none text-gray-700 hover:bg-gray-50"
         >
           −
         </button>
@@ -175,22 +198,9 @@ function FallbackMap() {
   );
 }
 
-function GoogleInfoContent({ marker }: { marker: MapMarker }) {
+function GoogleInfoContent({ onClose }: { onClose: () => void }) {
   return (
-    <div
-      style={{
-        margin: 0,
-        padding: "6px 8px",
-        fontFamily: "Arial, Helvetica, sans-serif",
-        fontSize: "14px",
-        fontWeight: 400,
-        color: "#000000",
-        lineHeight: 1.4,
-        whiteSpace: "nowrap",
-      }}
-    >
-      {marker.companyName}
-    </div>
+    <CompanyInfoContent onClose={onClose} />
   );
 }
 
@@ -204,11 +214,16 @@ function GoogleMapView({ apiKey }: { apiKey: string }) {
 
   const activeMarker = MAP_MARKERS.find((m) => m.id === activeMarkerId) ?? null;
 
-  const handleMarkerClick = useCallback((id: string) => {
-    setActiveMarkerId(id);
+  const handleMarkerClick = useCallback((markerId: string, e: google.maps.MapMouseEvent) => {
+    e.domEvent?.stopPropagation();
+    setActiveMarkerId(markerId);
   }, []);
 
   const handleMapClick = useCallback(() => {
+    setActiveMarkerId(null);
+  }, []);
+
+  const handleCloseInfo = useCallback(() => {
     setActiveMarkerId(null);
   }, []);
 
@@ -217,7 +232,7 @@ function GoogleMapView({ apiKey }: { apiKey: string }) {
   }
 
   if (!isLoaded) {
-    return <div className="w-full h-full bg-[#ececec]" aria-label="Loading map" />;
+    return <div className="h-full w-full bg-[#ececec]" aria-label="Loading map" />;
   }
 
   return (
@@ -255,25 +270,24 @@ function GoogleMapView({ apiKey }: { apiKey: string }) {
         <Marker
           key={marker.id}
           position={marker.position}
-          title={marker.companyName}
-          onClick={(e) => {
-            e.domEvent.stopPropagation();
-            handleMarkerClick(marker.id);
-          }}
+          clickable
+          cursor="pointer"
+          onClick={(e) => handleMarkerClick(marker.id, e)}
         />
       ))}
 
       {activeMarker && (
         <InfoWindow
           position={activeMarker.position}
-          onCloseClick={() => setActiveMarkerId(null)}
+          onCloseClick={handleCloseInfo}
           options={{
-            pixelOffset: new google.maps.Size(0, -35),
+            pixelOffset: new google.maps.Size(0, -42),
             disableAutoPan: false,
-            maxWidth: 280,
+            maxWidth: 320,
+            headerDisabled: true,
           }}
         >
-          <GoogleInfoContent marker={activeMarker} />
+          <GoogleInfoContent onClose={handleCloseInfo} />
         </InfoWindow>
       )}
     </GoogleMap>

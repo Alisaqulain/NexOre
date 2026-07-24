@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE_CONFIG.name }],
   icons: {
-    icon: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: SITE_CONFIG.logo,
+    apple: SITE_CONFIG.logo,
   },
   openGraph: {
     type: "website",
@@ -44,13 +44,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
-    images: [{ url: "/logo.jpeg", width: 800, height: 280, alt: SITE_CONFIG.name }],
+    images: [
+      {
+        url: SITE_CONFIG.logo,
+        width: SITE_CONFIG.logoWidth,
+        height: SITE_CONFIG.logoHeight,
+        alt: SITE_CONFIG.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
-    images: ["/logo.jpeg"],
+    images: [SITE_CONFIG.logo],
   },
   robots: { index: true, follow: true },
 };

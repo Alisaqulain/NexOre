@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/constants";
 
 interface LogoProps {
   /** Link target — omit for a non-clickable logo. */
@@ -20,10 +21,10 @@ const sizeClasses = {
 export function Logo({ href = "/", size = "md", className, priority = false }: LogoProps) {
   const image = (
     <Image
-      src="/logo.jpeg"
-      alt="NexOre Global Trading"
-      width={220}
-      height={70}
+      src={SITE_CONFIG.logo}
+      alt={SITE_CONFIG.name}
+      width={SITE_CONFIG.logoWidth}
+      height={SITE_CONFIG.logoHeight}
       priority={priority}
       className={cn("w-auto object-contain", sizeClasses[size], className)}
     />

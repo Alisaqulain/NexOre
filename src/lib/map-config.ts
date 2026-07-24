@@ -30,69 +30,68 @@ export interface MapMarker {
   position: { lat: number; lng: number };
   companyName: string;
   locationLabel: string;
+  /** When true, marker opens the company info popup on click. */
   isHeadquarters?: boolean;
 }
 
 /**
- * Red pins matched to reference screenshot layout (L → R):
- * California · London · Paris · Rotterdam · Dubai · Mumbai · Singapore · Manila
+ * Seven decorative red pins — manually placed to match the reference layout.
+ * Only the UK marker represents the real headquarters; all others are visual only.
  */
 export const MAP_MARKERS: MapMarker[] = [
   {
-    id: "san-francisco",
-    position: { lat: 37.7749, lng: -122.4194 },
+    id: "west-coast-na",
+    position: { lat: 36, lng: -124 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "San Francisco",
+    locationLabel: "West Coast, North America",
   },
   {
     id: "london",
-    position: { lat: 51.5131, lng: -0.1195 },
+    position: { lat: 52, lng: -1 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "London",
+    locationLabel: "United Kingdom",
     isHeadquarters: true,
   },
   {
-    id: "paris",
-    position: { lat: 48.8566, lng: 2.3522 },
+    id: "north-west-india",
+    position: { lat: 25, lng: 73 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "Paris",
+    locationLabel: "North-West India",
   },
   {
-    id: "rotterdam",
-    position: { lat: 51.9244, lng: 4.4777 },
+    id: "central-india",
+    position: { lat: 22, lng: 78 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "Rotterdam",
+    locationLabel: "Central India",
   },
   {
-    id: "dubai",
-    position: { lat: 25.2048, lng: 55.2708 },
+    id: "east-india",
+    position: { lat: 23, lng: 90 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "Dubai",
+    locationLabel: "East India / Bangladesh",
   },
   {
-    id: "mumbai",
-    position: { lat: 19.076, lng: 72.8777 },
+    id: "south-east-asia",
+    position: { lat: 15, lng: 104 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "Mumbai",
+    locationLabel: "South-East Asia",
   },
   {
-    id: "singapore",
-    position: { lat: 1.3521, lng: 103.8198 },
+    id: "indonesia",
+    position: { lat: -3, lng: 113 },
     companyName: SITE_CONFIG.name,
-    locationLabel: "Singapore",
-  },
-  {
-    id: "manila",
-    position: { lat: 14.5995, lng: 120.9842 },
-    companyName: SITE_CONFIG.name,
-    locationLabel: "Manila",
+    locationLabel: "Indonesia",
   },
 ];
 
 export const HQ_MARKER_ID = "london";
 
+export const HQ_MARKER = MAP_MARKERS.find((m) => m.id === HQ_MARKER_ID)!;
+
+export const DECORATIVE_MARKERS = MAP_MARKERS.filter((m) => m.id !== HQ_MARKER_ID);
+
 export const MAP_INFO_LABEL = SITE_CONFIG.name;
 
-/** World view — scale bar ~5000 km like the reference. */
-export const MAP_DEFAULT_CENTER = { lat: 20, lng: 20 };
+/** World view — matches reference center and ~5000 km scale bar. */
+export const MAP_DEFAULT_CENTER = { lat: 20, lng: 35 };
 export const MAP_DEFAULT_ZOOM = 2;

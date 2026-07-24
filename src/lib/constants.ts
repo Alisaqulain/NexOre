@@ -1,5 +1,8 @@
 export const SITE_CONFIG = {
   name: "NexOre Global Trading",
+  logo: "/nexore-logo.png",
+  logoWidth: 4543,
+  logoHeight: 2073,
   tagline: "Powering Global Industries Through Strategic Mineral Solutions",
   description:
     "NexOre Global Trading is a premier international mineral trading company headquartered in London, specializing in rare earth minerals, industrial materials, and strategic procurement for global industries.",

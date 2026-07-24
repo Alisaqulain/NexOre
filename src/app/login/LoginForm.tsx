@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Eye, EyeOff, Lock, Mail, ArrowRight } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -15,16 +15,7 @@ export function LoginForm() {
     <section className="relative min-h-screen flex items-center justify-center bg-black px-4">
       <div className="w-full max-w-md border border-white/15 bg-[#111111] p-8 md:p-10">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-block mb-4">
-            <Image
-              src="/logo.jpeg"
-              alt="NexOre Global Trading"
-              width={200}
-              height={64}
-              className="h-12 w-auto mx-auto object-contain"
-              priority
-            />
-          </Link>
+          <Logo href="/" size="lg" className="mx-auto mb-4 h-12 md:h-14" priority />
           <h1 className="font-heading text-2xl font-bold text-white mb-1">Log In</h1>
           <p className="text-gray-400 text-sm">Partner portal access</p>
         </div>
