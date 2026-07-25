@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 
 const filters = [
   { id: "all", label: "All" },
+  { id: "aerospace", label: "Aerospace" },
+  { id: "energy", label: "Energy" },
   { id: "mining", label: "Mining" },
   { id: "refinery", label: "Refinery" },
   { id: "logistics", label: "Logistics" },

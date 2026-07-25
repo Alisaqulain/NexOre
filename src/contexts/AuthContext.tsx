@@ -11,14 +11,14 @@ import {
 import { PasswordManager } from "@/lib/password-manager";
 
 interface AuthContextValue {
-  /** Whether the guest session is active (hydrated from localStorage). */
+  /** Whether the guest session is active (current page visit only). */
   isAuthenticated: boolean;
-  /** True while reading localStorage on mount. */
+  /** True while initializing password storage on mount. */
   isLoading: boolean;
   /** Attempt login with a password; returns true on success. */
   login: (password: string) => Promise<boolean>;
-  /** End the current guest session. */
-  logout: () => void;
+  /** End the in-memory guest session (e.g. when leaving the protected page). */
+  endSession: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -30,7 +30,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const init = async () => {
       await PasswordManager.initialize();
-      setIsAuthenticated(PasswordManager.isAuthenticated());
+      PasswordManager.clearLegacySession();
       setIsLoading(false);
     };
     init();
@@ -39,20 +39,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(async (password: string): Promise<boolean> => {
     const valid = await PasswordManager.verifyPassword(password);
     if (valid) {
-      PasswordManager.setAuthenticated(true);
       setIsAuthenticated(true);
     }
     return valid;
   }, []);
 
-  const logout = useCallback(() => {
-    PasswordManager.logout();
+  const endSession = useCallback(() => {
     setIsAuthenticated(false);
   }, []);
 
   const value = useMemo(
-    () => ({ isAuthenticated, isLoading, login, logout }),
-    [isAuthenticated, isLoading, login, logout]
+    () => ({ isAuthenticated, isLoading, login, endSession }),
+    [isAuthenticated, isLoading, login, endSession]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

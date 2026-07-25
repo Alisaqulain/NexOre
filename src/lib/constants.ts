@@ -53,7 +53,7 @@ export const HOME_INFO_BLOCKS = [
     title: "CLIENTS",
     description:
       "We work with a wide range of clients globally — industries involved in electronics, renewable energy, defense, and manufacturing sectors who require rare earth minerals and associated products, alongside research institutions and government agencies worldwide.",
-    href: "/about",
+    href: "#our-clients",
   },
 ];
 
@@ -74,67 +74,81 @@ export const STATS = [
   { label: "Years Experience", value: 18, suffix: "+" },
 ];
 
-export const SERVICES = [
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+  duration: string;
+  image: string;
+  accent: "blue" | "gold";
+}
+
+export const SERVICES: Service[] = [
   {
-    id: "rare-earth",
-    title: "Rare Earth Minerals",
+    id: "operational-consulting",
+    title: "OPERATIONAL CONSULTING",
+    duration: "1 hr",
     description:
-      "Sourcing and supply of critical rare earth elements essential for electronics, defense, and renewable energy sectors worldwide.",
-    icon: "Gem",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
+      "Driving efficiency, optimizing processes, and delivering measurable operational excellence.",
+    image: "/OPERATIONAL CONSULTING.jpeg",
+    accent: "blue",
   },
   {
-    id: "industrial",
-    title: "Industrial Materials",
+    id: "scanning",
+    title: "SCANNING",
+    duration: "1 hr",
     description:
-      "Premium industrial minerals and raw materials for manufacturing, construction, and heavy industry applications.",
-    icon: "Factory",
-    image: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80",
+      "Advanced scanning and analysis for accurate mineral identification and quality assurance.",
+    image: "/scanning.jpg?v=3",
+    accent: "blue",
   },
   {
-    id: "trading",
-    title: "International Trading",
+    id: "site-visit-testing-kit",
+    title: "SITE VISIT WITH COMPLETE TESTING KIT",
+    duration: "2 hr",
     description:
-      "Global commodity trading with established networks across Asia, Europe, Africa, and the Americas.",
-    icon: "Globe",
-    image: "https://images.unsplash.com/photo-1578575437136-3a8902442f0a?w=800&q=80",
-  },
-  {
-    id: "procurement",
-    title: "Strategic Procurement",
-    description:
-      "End-to-end procurement solutions ensuring quality, compliance, and competitive pricing for strategic minerals.",
-    icon: "Target",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
-  },
-  {
-    id: "supply-chain",
-    title: "Supply Chain",
-    description:
-      "Integrated logistics and supply chain management from mine to market with full traceability.",
-    icon: "Truck",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
-  },
-  {
-    id: "consultancy",
-    title: "Project Consultancy",
-    description:
-      "Expert advisory services for mining projects, feasibility studies, and mineral processing optimization.",
-    icon: "Lightbulb",
-    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80",
+      "On-site assessment and analysis using advanced equipment for accurate results.",
+    image: "/SITE VISIT WITH COMPLETE TESTING KIT.jpeg",
+    accent: "gold",
   },
 ];
 
-export const PROJECTS = [
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  location: string;
+  description: string;
+  image: string;
+  year: string;
+  missionCode?: string;
+  missionCodeLabel?: string;
+}
+
+export const PROJECTS: Project[] = [
   {
-    id: "monazite-processing",
-    title: "Monazite Processing Plant",
-    category: "mining",
-    location: "Kerala, India",
+    id: "deep-space-exploration",
+    title: "DEEP SPACE EXPLORATION MISSION",
+    missionCode: "DSX-1108",
+    missionCodeLabel: "Mission Code",
+    category: "aerospace",
+    location: "Deep Space",
     description:
-      "State-of-the-art monazite processing facility producing high-purity rare earth oxides for global markets.",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80",
-    year: "2023",
+      "The DSX-1108 mission is focused on expanding deep-space exploration through advanced satellite technology. Engineered for long-duration operations, the spacecraft supports scientific research, navigation, and communication beyond Earth's orbit. The mission demonstrates innovation in autonomous spacecraft systems while contributing to future lunar and interplanetary exploration initiatives.",
+    image: "/DEEP SPACE EXPLORATION MISSION.jpeg",
+    year: "2025",
+  },
+  {
+    id: "advanced-nuclear-battery",
+    title: "ADVANCED NUCLEAR BATTERY",
+    missionCode: "ANB-9001",
+    missionCodeLabel: "P-C",
+    category: "energy",
+    location: "Global",
+    description:
+      "The ANB-9001 project is focused on developing compact nuclear battery technology designed to deliver reliable, long-lasting power for mission-critical applications. Engineered for extreme environments, the system provides continuous energy with minimal maintenance, making it ideal for space missions, remote monitoring stations, defense systems, and industrial infrastructure. Its advanced design emphasizes safety, efficiency, and operational reliability while supporting the next generation of aerospace and clean energy technologies.",
+    image: "/ADVANCED NUCLEAR BATTERY.jpeg",
+    year: "2025",
   },
   {
     id: "rare-earth-refinery",
@@ -157,16 +171,6 @@ export const PROJECTS = [
     year: "2024",
   },
   {
-    id: "europe-trade",
-    title: "European Trade Partnership",
-    category: "trade",
-    location: "Rotterdam, Netherlands",
-    description:
-      "Strategic partnership for rare earth mineral distribution across European industrial markets.",
-    image: "https://images.unsplash.com/photo-1578575437136-3a8902442f0a?w=1200&q=80",
-    year: "2023",
-  },
-  {
     id: "lithium-extraction",
     title: "Lithium Extraction Project",
     category: "mining",
@@ -175,16 +179,6 @@ export const PROJECTS = [
       "Sustainable lithium extraction and processing for battery manufacturing supply chains.",
     image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=80",
     year: "2024",
-  },
-  {
-    id: "cobalt-supply",
-    title: "Cobalt Supply Chain",
-    category: "logistics",
-    location: "DRC - Global",
-    description:
-      "Ethical cobalt sourcing and supply chain management for electronics and EV industries.",
-    image: "https://images.unsplash.com/photo-1611273426858-450c8a129667?w=1200&q=80",
-    year: "2022",
   },
 ];
 
@@ -376,6 +370,14 @@ export const CLIENTS = [
   "LG Electronics",
 ];
 
+/** Featured client logos shown on the homepage Our Clients section. */
+export const OUR_CLIENTS_LOGOS = [
+  { id: "keno", name: "KENO" },
+  { id: "blackrock", name: "BlackRock" },
+  { id: "dmc", name: "DMC" },
+  { id: "athos", name: "Athos" },
+] as const;
+
 export const CORE_VALUES = [
   {
     title: "Integrity",
@@ -439,6 +441,8 @@ export const FAQ_ITEMS = [
 
 export const PROJECT_CATEGORIES = [
   { id: "all", label: "All Projects" },
+  { id: "aerospace", label: "Aerospace" },
+  { id: "energy", label: "Energy" },
   { id: "mining", label: "Mining" },
   { id: "refinery", label: "Refinery" },
   { id: "logistics", label: "Logistics" },

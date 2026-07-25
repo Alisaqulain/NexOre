@@ -1,13 +1,12 @@
 /**
- * PasswordManager — client-side password storage & verification for the Guest Area.
+ * PasswordManager — client-side password verification for the Guest Area.
  *
  * Passwords are stored as SHA-256 hashes in localStorage (never plain text).
- * Session persistence uses a separate auth flag so users stay logged in until logout.
+ * Auth session is memory-only (React state) — not persisted across visits.
  */
 
 const STORAGE_KEYS = {
   passwordHash: "nexore_guest_password_hash",
-  authenticated: "nexore_guest_authenticated",
 } as const;
 
 /** Default guest-area password — initialized on first visit if none exists. */
@@ -55,24 +54,9 @@ export const PasswordManager = {
     await this.setPassword(DEFAULT_PASSWORD);
   },
 
-  /** Check if the user has an active guest session. */
-  isAuthenticated(): boolean {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(STORAGE_KEYS.authenticated) === "true";
-  },
-
-  /** Persist an authenticated session. */
-  setAuthenticated(value: boolean): void {
+  /** Remove any legacy persisted session flags from older builds. */
+  clearLegacySession(): void {
     if (typeof window === "undefined") return;
-    if (value) {
-      localStorage.setItem(STORAGE_KEYS.authenticated, "true");
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.authenticated);
-    }
-  },
-
-  /** Clear session — user must re-enter password to access protected content. */
-  logout(): void {
-    this.setAuthenticated(false);
+    localStorage.removeItem("nexore_guest_authenticated");
   },
 };

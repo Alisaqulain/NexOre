@@ -108,6 +108,13 @@ export function ProjectsGrid() {
                 <DialogTitle className="text-2xl md:text-3xl mt-2">
                   {selectedProject.title}
                 </DialogTitle>
+                {selectedProject.missionCode && (
+                  <p className="text-gray-300 text-sm uppercase tracking-widest mt-2">
+                    {selectedProject.missionCodeLabel
+                      ? `${selectedProject.missionCodeLabel}: ${selectedProject.missionCode}`
+                      : `Mission Code: ${selectedProject.missionCode}`}
+                  </p>
+                )}
               </DialogHeader>
               <div className="flex flex-wrap gap-4 mt-4 mb-6">
                 <div className="flex items-center gap-2 text-gray-400 text-sm">

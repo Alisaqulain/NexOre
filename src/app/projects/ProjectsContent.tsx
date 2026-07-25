@@ -34,8 +34,15 @@ export function ProjectsContent() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <p className="text-gold text-xs uppercase tracking-widest mb-1">{project.category}</p>
+                    {project.missionCode && (
+                      <p className="text-gray-300 text-xs uppercase tracking-widest mb-1">
+                        {project.missionCodeLabel
+                          ? `${project.missionCodeLabel}: ${project.missionCode}`
+                          : `Mission Code: ${project.missionCode}`}
+                      </p>
+                    )}
                     <h2 className="font-heading text-lg font-bold text-white">{project.title}</h2>
-                    <p className="text-gray-400 text-sm mt-2 line-clamp-2">{project.description}</p>
+                    <p className="text-gray-400 text-sm mt-2 line-clamp-3">{project.description}</p>
                   </div>
                 </div>
               </article>

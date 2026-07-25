@@ -7,7 +7,6 @@ import { Logo } from "@/components/layout/Logo";
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background video with slow zoom on load */}
       <div className="absolute inset-0">
         <video
           autoPlay

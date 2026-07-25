@@ -1,27 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Gem,
-  Factory,
-  Globe,
-  Target,
-  Truck,
-  Lightbulb,
-  ArrowUpRight,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
 import { FadeUp, SplitText, TiltCard } from "@/components/animations";
-
-const iconMap: Record<string, LucideIcon> = {
-  Gem,
-  Factory,
-  Globe,
-  Target,
-  Truck,
-  Lightbulb,
-};
 
 export function ServicesSection() {
   return (
@@ -37,46 +19,40 @@ export function ServicesSection() {
             </span>
           </FadeUp>
           <SplitText
-            text="Comprehensive Mineral Solutions"
+            text="Professional Mineral Services"
             tag="h2"
             className="heading-lg text-white mb-6"
             delay={0.1}
           />
           <FadeUp delay={0.3}>
             <p className="body-lg max-w-2xl mx-auto">
-              End-to-end services spanning extraction, processing, trading, and strategic consultancy.
+              Operational consulting, advanced scanning, and on-site testing for mission-critical
+              mineral operations.
             </p>
           </FadeUp>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((service, i) => {
-            const Icon = iconMap[service.icon] || Gem;
-            return (
-              <FadeUp key={service.id} delay={i * 0.1}>
-                <Link href="/services" data-cursor-hover>
-                  <TiltCard className="group relative glass rounded-2xl p-8 h-full card-lift glow-border cursor-pointer">
-                    <div className="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-500">
-                      <Icon className="w-7 h-7 text-gold group-hover:rotate-12 transition-transform duration-500" />
-                    </div>
-                    <h3 className="font-heading text-xl font-semibold text-white mb-3 group-hover:text-gold transition-colors duration-300">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                      {service.description}
-                    </p>
-                    <div className="flex items-center gap-2 text-gold text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      Learn More
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                      style={{ boxShadow: "inset 0 0 30px rgba(212, 175, 55, 0.05)" }}
-                    />
-                  </TiltCard>
-                </Link>
-              </FadeUp>
-            );
-          })}
+          {SERVICES.map((service, i) => (
+            <FadeUp key={service.id} delay={i * 0.1}>
+              <Link href="/services" data-cursor-hover>
+                <TiltCard className="group relative glass rounded-2xl p-8 h-full card-lift glow-border cursor-pointer">
+                  <div className="flex items-center gap-2 text-gray-400 text-sm mb-6">
+                    <Clock className="w-4 h-4 text-gold" />
+                    {service.duration}
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-white mb-3 group-hover:text-gold transition-colors duration-300">
+                    {service.title}
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-6">{service.description}</p>
+                  <div className="flex items-center gap-2 text-gold text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    View Services
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
+                </TiltCard>
+              </Link>
+            </FadeUp>
+          ))}
         </div>
       </div>
     </section>

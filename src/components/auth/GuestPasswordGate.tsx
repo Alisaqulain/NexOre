@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,11 +12,17 @@ interface GuestPasswordGateProps {
 
 /** Password gate for the Indian Team guest area. */
 export function GuestPasswordGate({ children }: GuestPasswordGateProps) {
-  const { isAuthenticated, isLoading, login } = useAuth();
+  const { isAuthenticated, isLoading, login, endSession } = useAuth();
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      endSession();
+    };
+  }, [endSession]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,6 +62,7 @@ export function GuestPasswordGate({ children }: GuestPasswordGateProps) {
 
         <motion.form
           onSubmit={handleSubmit}
+          autoComplete="off"
           animate={error ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }}
           transition={{ duration: 0.4 }}
           className="space-y-5"
@@ -72,6 +79,10 @@ export function GuestPasswordGate({ children }: GuestPasswordGateProps) {
               placeholder="Enter password"
               required
               autoFocus
+              autoComplete="off"
+              name="guest-area-access"
+              data-1p-ignore
+              data-lpignore="true"
               className="w-full h-12 pl-11 pr-11 bg-black border border-white/20 text-white text-sm focus:outline-none focus:border-gold/50 transition-colors"
             />
             <button

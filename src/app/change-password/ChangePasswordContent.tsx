@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { Lock, Eye, EyeOff, RotateCcw, ArrowLeft } from "lucide-react";
 import { PasswordManager } from "@/lib/password-manager";
-import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { Toast } from "@/components/ui/toast";
 
 function ChangePasswordForm() {
@@ -127,9 +126,5 @@ function ChangePasswordForm() {
 }
 
 export function ChangePasswordContent() {
-  return (
-    <ProtectedRoute redirectTo="/indian-team">
-      <ChangePasswordForm />
-    </ProtectedRoute>
-  );
+  return <ChangePasswordForm />;
 }
