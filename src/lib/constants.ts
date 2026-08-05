@@ -251,24 +251,27 @@ export const WHY_CHOOSE_US = [
 
 export const INDIAN_TEAM_MEMBERS = [
   {
-    id: "sharath-sv",
-    name: "SHARATH S V",
-    role: "Financial Head",
+    id: "binoy-k",
+    name: "BINOY K (India)",
+    role: "Senior Project Head - Finance",
     responsibilities: [
-      "Lead financial planning, budgeting and forecasting.",
-      "Manage accounting, taxation, payroll and compliance.",
-      "Monitor cash flow and profitability.",
-      "Prepare MIS and financial reports.",
-      "Develop financial strategies.",
-      "Coordinate with auditors and banks.",
-      "Ensure statutory compliance.",
-      "Manage financial risks.",
-      "Support strategic decisions.",
+      "Project Finance",
+      "Budgeting",
+      "Financial Planning",
+      "Cost Control",
+      "Risk Management",
+      "Team Leadership",
+      "Strategic Planning",
+      "MIS Reporting",
+      "Cash Flow Management",
+      "ERP Systems",
+      "Compliance",
+      "Stakeholder Management",
     ],
   },
   {
-    id: "binoy",
-    name: "BINOY",
+    id: "Vinay",
+    name: "Vinay",
     role: "Operations Head",
     responsibilities: [
       "Oversee day-to-day operations.",
@@ -283,8 +286,8 @@ export const INDIAN_TEAM_MEMBERS = [
     ],
   },
   {
-    id: "vinay",
-    name: "VINAY",
+    id: "Arjun V",
+    name: "Arjun V  ",
     role: "Metallurgist",
     responsibilities: [
       "Analyze metals and alloys.",
